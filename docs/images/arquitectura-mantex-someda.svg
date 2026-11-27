@@ -1,75 +1,41 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440">
-  <defs>
-    <style>
-      .title { font: bold 20px sans-serif; fill: #0f172a; }
-      .subtitle { font: 13px sans-serif; fill: #475569; }
-      .box-title { font: bold 14px sans-serif; fill: #ffffff; }
-      .box-text { font: 12px sans-serif; fill: #e2e8f0; }
-      .label { font: bold 11px sans-serif; fill: #1e293b; }
-      .arrow { stroke: #0284c7; stroke-width: 2.2; fill: none; marker-end: url(#arrowhead); }
-      .arrow-bk { stroke: #059669; stroke-width: 2; stroke-dasharray: 5,4; fill: none; marker-end: url(#arrowgreen); }
-    </style>
-    <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
-      <polygon points="0 0, 10 3.5, 0 7" fill="#0284c7"/>
-    </marker>
-    <marker id="arrowgreen" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
-      <polygon points="0 0, 10 3.5, 0 7" fill="#059669"/>
-    </marker>
-  </defs>
-
   <rect width="960" height="440" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
-  <text x="32" y="38" class="title">Mantex (Someda) — Arquitectura de Despliegue y Respaldos</text>
-  <text x="32" y="58" class="subtitle">Aislamiento por puertos (8081 / 8083 / 8085), ZeroTier (10.147.17.4), Cloudflare Tunnel, GitHub y Google Drive</text>
+  <text x="32" y="38" font-family="sans-serif" font-size="20" font-weight="bold" fill="#0f172a">Mantex (Someda) — Arquitectura y Respaldos</text>
+  <text x="32" y="60" font-family="sans-serif" font-size="13" fill="#475569">ZeroTier 10.147.17.4 | Nginx :8085 | Backend :8083 | Frontend :8081 | PostgreSQL (mantex)</text>
 
-  <!-- Cliente / Tunnel -->
-  <rect x="32" y="95" width="190" height="115" rx="8" fill="#0f172a"/>
-  <text x="48" y="120" class="box-title">Acceso Remoto</text>
-  <text x="48" y="142" class="box-text">Navegador Web HTTPS</text>
-  <text x="48" y="162" class="box-text">Cloudflare Tunnel</text>
-  <text x="48" y="182" class="box-text">ZeroTier: 10.147.17.4</text>
+  <rect x="32" y="95" width="195" height="115" rx="8" fill="#0f172a"/>
+  <text x="48" y="122" font-family="sans-serif" font-size="14" font-weight="bold" fill="#ffffff">Acceso Remoto</text>
+  <text x="48" y="144" font-family="sans-serif" font-size="12" fill="#e2e8f0">Navegador Web HTTPS</text>
+  <text x="48" y="164" font-family="sans-serif" font-size="12" fill="#e2e8f0">Cloudflare Tunnel</text>
+  <text x="48" y="184" font-family="sans-serif" font-size="12" fill="#e2e8f0">ZeroTier: 10.147.17.4</text>
 
-  <!-- Nginx -->
-  <rect x="265" y="95" width="195" height="115" rx="8" fill="#0369a1"/>
-  <text x="281" y="120" class="box-title">Nginx Reverse Proxy</text>
-  <text x="281" y="142" class="box-text">Puerto 8085 (Aislado)</text>
-  <text x="281" y="162" class="box-text">/ → 127.0.0.1:8081</text>
-  <text x="281" y="182" class="box-text">/api/ → 127.0.0.1:8083</text>
+  <rect x="265" y="95" width="200" height="115" rx="8" fill="#0369a1"/>
+  <text x="281" y="122" font-family="sans-serif" font-size="14" font-weight="bold" fill="#ffffff">Nginx Reverse Proxy</text>
+  <text x="281" y="144" font-family="sans-serif" font-size="12" fill="#e2e8f0">Puerto 8085 (Aislado)</text>
+  <text x="281" y="164" font-family="sans-serif" font-size="12" fill="#e2e8f0">/ -&gt; 127.0.0.1:8081</text>
+  <text x="281" y="184" font-family="sans-serif" font-size="12" fill="#e2e8f0">/api/ -&gt; 127.0.0.1:8083</text>
 
-  <!-- Node / PM2 -->
-  <rect x="505" y="85" width="215" height="135" rx="8" fill="#1e293b"/>
-  <text x="521" y="110" class="box-title">Node.js / Express (PM2)</text>
-  <text x="521" y="132" class="box-text">mantex-frontend (:8081)</text>
-  <text x="521" y="152" class="box-text">mantex-backend (:8083)</text>
-  <text x="521" y="172" class="box-text">Checklists, PDF, Técnicos,</text>
-  <text x="521" y="192" class="box-text">Inventario y Alertas</text>
+  <rect x="505" y="95" width="215" height="115" rx="8" fill="#1e293b"/>
+  <text x="521" y="122" font-family="sans-serif" font-size="14" font-weight="bold" fill="#ffffff">Node.js / Express (PM2)</text>
+  <text x="521" y="144" font-family="sans-serif" font-size="12" fill="#e2e8f0">mantex-frontend (:8081)</text>
+  <text x="521" y="164" font-family="sans-serif" font-size="12" fill="#e2e8f0">mantex-backend (:8083)</text>
+  <text x="521" y="184" font-family="sans-serif" font-size="12" fill="#e2e8f0">Checklist, Repuestos, PDF</text>
 
-  <!-- PostgreSQL -->
-  <rect x="765" y="95" width="163" height="115" rx="8" fill="#1d4ed8"/>
-  <text x="781" y="120" class="box-title">PostgreSQL</text>
-  <text x="781" y="142" class="box-text">BD: mantex</text>
-  <text x="781" y="162" class="box-text">Usuarios, Equipos,</text>
-  <text x="781" y="182" class="box-text">Mantenimientos, Stock</text>
+  <rect x="760" y="95" width="168" height="115" rx="8" fill="#1d4ed8"/>
+  <text x="776" y="122" font-family="sans-serif" font-size="14" font-weight="bold" fill="#ffffff">PostgreSQL</text>
+  <text x="776" y="144" font-family="sans-serif" font-size="12" fill="#e2e8f0">BD: mantex</text>
+  <text x="776" y="164" font-family="sans-serif" font-size="12" fill="#e2e8f0">Estructura + Datos</text>
+  <text x="776" y="184" font-family="sans-serif" font-size="12" fill="#e2e8f0">Mantenimientos y Stock</text>
 
-  <!-- Backup 2AM -->
-  <rect x="265" y="275" width="330" height="125" rx="8" fill="#065f46"/>
-  <text x="281" y="300" class="box-title">Respaldo Diario Automático (02:00 AM)</text>
-  <text x="281" y="322" class="box-text">Script: /home/almofa/backups/backup_mantex.sh</text>
-  <text x="281" y="342" class="box-text">pg_dump (estructura + datos) + código → .tar.gz</text>
-  <text x="281" y="362" class="box-text">Destino: Google Drive (alexelgordo@gmail.com)</text>
-  <text x="281" y="382" class="box-text">Retención local: 14 días</text>
+  <rect x="265" y="275" width="330" height="120" rx="8" fill="#065f46"/>
+  <text x="281" y="302" font-family="sans-serif" font-size="14" font-weight="bold" fill="#ffffff">Respaldo Diario (02:00 AM)</text>
+  <text x="281" y="324" font-family="sans-serif" font-size="12" fill="#e2e8f0">Script: /home/almofa/backups/backup_mantex.sh</text>
+  <text x="281" y="344" font-family="sans-serif" font-size="12" fill="#e2e8f0">SQL completo + código -&gt; .tar.gz</text>
+  <text x="281" y="364" font-family="sans-serif" font-size="12" fill="#e2e8f0">Google Drive: alexelgordo@gmail.com</text>
 
-  <!-- GitHub -->
-  <rect x="645" y="275" width="283" height="125" rx="8" fill="#334155"/>
-  <text x="661" y="300" class="box-title">Control de Código (GitHub)</text>
-  <text x="661" y="322" class="box-text">alexelgordo72/someda</text>
-  <text x="661" y="342" class="box-text">Solo código fuente y README.md</text>
-  <text x="661" y="362" class="box-text">Excluye backups, .sql, .tar.gz,</text>
-  <text x="661" y="382" class="box-text">.env y node_modules</text>
-
-  <line x1="222" y1="152" x2="263" y2="152" class="arrow"/>
-  <line x1="460" y1="152" x2="503" y2="152" class="arrow"/>
-  <line x1="720" y1="152" x2="763" y2="152" class="arrow"/>
-  <line x1="846" y1="210" x2="520" y2="273" class="arrow-bk"/>
-  <line x1="612" y1="220" x2="480" y2="273" class="arrow-bk"/>
-  <line x1="612" y1="220" x2="740" y2="273" class="arrow"/>
+  <rect x="640" y="275" width="288" height="120" rx="8" fill="#334155"/>
+  <text x="656" y="302" font-family="sans-serif" font-size="14" font-weight="bold" fill="#ffffff">GitHub (alexelgordo72/someda)</text>
+  <text x="656" y="324" font-family="sans-serif" font-size="12" fill="#e2e8f0">Solo código fuente y README.md</text>
+  <text x="656" y="344" font-family="sans-serif" font-size="12" fill="#e2e8f0">Sin backups, .sql, .tar.gz ni .env</text>
+  <text x="656" y="364" font-family="sans-serif" font-size="12" fill="#e2e8f0">Aislado de otros sistemas</text>
 </svg>

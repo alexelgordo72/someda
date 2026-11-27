@@ -1,52 +1,35 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 250" width="960" height="250">
-  <defs>
-    <style>
-      .t { font: bold 18px sans-serif; fill: #0f172a; }
-      .s { font: 12px sans-serif; fill: #475569; }
-      .bt { font: bold 13px sans-serif; fill: #ffffff; }
-      .bd { font: 11px sans-serif; fill: #f1f5f9; }
-      .ar { stroke: #2563eb; stroke-width: 2.2; fill: none; marker-end: url(#m); }
-    </style>
-    <marker id="m" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
-      <polygon points="0 0, 10 3.5, 0 7" fill="#2563eb"/>
-    </marker>
-  </defs>
   <rect width="960" height="250" rx="12" fill="#ffffff" stroke="#cbd5e1"/>
-  <text x="28" y="34" class="t">Flujo Operativo de Mantenimiento — Someda (Mantex)</text>
-  <text x="28" y="52" class="s">Autenticación → Programación y Técnicos → Checklist y Repuestos → Reporte PDF y Respaldo</text>
+  <text x="28" y="34" font-family="sans-serif" font-size="18" font-weight="bold" fill="#0f172a">Flujo Operativo de Mantenimiento — Someda (Mantex)</text>
+  <text x="28" y="54" font-family="sans-serif" font-size="12" fill="#475569">Acceso -&gt; Programacion y Tecnicos -&gt; Checklist y Repuestos -&gt; Reporte PDF -&gt; Respaldo 02:00 AM</text>
 
   <rect x="28" y="80" width="165" height="125" rx="8" fill="#0f172a"/>
-  <text x="40" y="104" class="bt">1. Acceso</text>
-  <text x="40" y="124" class="bd">/mantex/login.html</text>
-  <text x="40" y="142" class="bd">Validación en BD</text>
-  <text x="40" y="160" class="bd">Dashboard operativo</text>
+  <text x="40" y="104" font-family="sans-serif" font-size="13" font-weight="bold" fill="#ffffff">1. Acceso</text>
+  <text x="40" y="124" font-family="sans-serif" font-size="11" fill="#f1f5f9">/mantex/login.html</text>
+  <text x="40" y="142" font-family="sans-serif" font-size="11" fill="#f1f5f9">Validacion en BD</text>
+  <text x="40" y="160" font-family="sans-serif" font-size="11" fill="#f1f5f9">Dashboard operativo</text>
 
   <rect x="223" y="80" width="165" height="125" rx="8" fill="#0369a1"/>
-  <text x="235" y="104" class="bt">2. Programación</text>
-  <text x="235" y="124" class="bd">Rutas y tipos</text>
-  <text x="235" y="142" class="bd">Asignación múltiple</text>
-  <text x="235" y="160" class="bd">de técnicos</text>
+  <text x="235" y="104" font-family="sans-serif" font-size="13" font-weight="bold" fill="#ffffff">2. Programacion</text>
+  <text x="235" y="124" font-family="sans-serif" font-size="11" fill="#f1f5f9">Rutas y tipos</text>
+  <text x="235" y="142" font-family="sans-serif" font-size="11" fill="#f1f5f9">Asignacion multiple</text>
+  <text x="235" y="160" font-family="sans-serif" font-size="11" fill="#f1f5f9">de tecnicos</text>
 
   <rect x="418" y="80" width="175" height="125" rx="8" fill="#0284c7"/>
-  <text x="430" y="104" class="bt">3. Ejecución</text>
-  <text x="430" y="124" class="bd">Checklist + notas</text>
-  <text x="430" y="142" class="bd">Validación de stock</text>
-  <text x="430" y="160" class="bd">de repuestos</text>
+  <text x="430" y="104" font-family="sans-serif" font-size="13" font-weight="bold" fill="#ffffff">3. Ejecucion</text>
+  <text x="430" y="124" font-family="sans-serif" font-size="11" fill="#f1f5f9">Checklist + notas</text>
+  <text x="430" y="142" font-family="sans-serif" font-size="11" fill="#f1f5f9">Validacion de stock</text>
+  <text x="430" y="160" font-family="sans-serif" font-size="11" fill="#f1f5f9">de repuestos</text>
 
   <rect x="623" y="80" width="150" height="125" rx="8" fill="#1d4ed8"/>
-  <text x="635" y="104" class="bt">4. Cierre y PDF</text>
-  <text x="635" y="124" class="bd">Costos y acciones</text>
-  <text x="635" y="142" class="bd">Descarga de PDF</text>
-  <text x="635" y="160" class="bd">Identidad Someda</text>
+  <text x="635" y="104" font-family="sans-serif" font-size="13" font-weight="bold" fill="#ffffff">4. Cierre y PDF</text>
+  <text x="635" y="124" font-family="sans-serif" font-size="11" fill="#f1f5f9">Costos y acciones</text>
+  <text x="635" y="142" font-family="sans-serif" font-size="11" fill="#f1f5f9">Descarga de PDF</text>
+  <text x="635" y="160" font-family="sans-serif" font-size="11" fill="#f1f5f9">Identidad Someda</text>
 
   <rect x="803" y="80" width="130" height="125" rx="8" fill="#065f46"/>
-  <text x="815" y="104" class="bt">5. Respaldo</text>
-  <text x="815" y="124" class="bd">Diario 02:00 AM</text>
-  <text x="815" y="142" class="bd">SQL + Código</text>
-  <text x="815" y="160" class="bd">Google Drive</text>
-
-  <line x1="193" y1="142" x2="221" y2="142" class="ar"/>
-  <line x1="388" y1="142" x2="416" y2="142" class="ar"/>
-  <line x1="593" y1="142" x2="621" y2="142" class="ar"/>
-  <line x1="773" y1="142" x2="801" y2="142" class="ar"/>
+  <text x="815" y="104" font-family="sans-serif" font-size="13" font-weight="bold" fill="#ffffff">5. Respaldo</text>
+  <text x="815" y="124" font-family="sans-serif" font-size="11" fill="#f1f5f9">Diario 02:00 AM</text>
+  <text x="815" y="142" font-family="sans-serif" font-size="11" fill="#f1f5f9">SQL + Codigo</text>
+  <text x="815" y="160" font-family="sans-serif" font-size="11" fill="#f1f5f9">Google Drive</text>
 </svg>
