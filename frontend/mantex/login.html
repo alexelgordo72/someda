@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta charset="UTF-8">
+    <title>Mantex - Someda - Login</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #111111 0%, #002244 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .login-container {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            padding: 2rem;
+            width: 90%;
+            max-width: 400px;
+        }
+        .logo { text-align: center; margin-bottom: 2rem; }
+        .logo i { font-size: 3rem; color: #111111; }
+        .logo h1 { color: #111111; margin-top: 0.5rem; }
+        .form-group { margin-bottom: 1rem; }
+        label { display: block; margin-bottom: 0.5rem; color: #333; font-weight: bold; }
+        input {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+        button {
+            width: 100%;
+            padding: 0.75rem;
+            background-color: #111111;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+        button:hover { background-color: #002244; }
+        .error-message {
+            background-color: #f8d7da;
+            color: #721c24;
+            padding: 0.75rem;
+            border-radius: 5px;
+            margin-bottom: 1rem;
+            display: none;
+        }
+        .info {
+            text-align: center;
+            margin-top: 1rem;
+            font-size: 0.8rem;
+            color: #666;
+        }
+        .demo-users {
+            margin-top: 1rem;
+            padding: 1rem;
+            background: #f8f9fa;
+            border-radius: 5px;
+        }
+        .demo-users h4 { color: #111111; margin-bottom: 0.5rem; }
+        .demo-users p { font-size: 0.8rem; margin: 0.25rem 0; }
+        .badge {
+            display: inline-block;
+            padding: 0.2rem 0.5rem;
+            border-radius: 3px;
+            font-size: 0.7rem;
+            font-weight: bold;
+        }
+        .badge-super { background: #dc3545; color: white; }
+        .badge-admin { background: #ffc107; color: #333; }
+        .badge-operario { background: #28a745; color: white; }
+        .network-info {
+            background-color: #e7f3ff;
+            border-left: 4px solid #111111;
+            padding: 0.5rem;
+            margin-bottom: 1rem;
+            font-size: 0.75rem;
+            text-align: center;
+        }
+    </style>
+    <link rel="stylesheet" href="css/mobile.css">
+    <link rel="stylesheet" href="css/mobile.css">
+    <link rel="stylesheet" href="css/iphone-fix.css">
+    <link rel="stylesheet" href="css/mobile-responsive.css">
+    <link rel="stylesheet" href="css/someda-theme.css">
+</head>
+<body>
+    <div class="login-container">
+        <div class="logo">
+            <img src="img/logo.png" alt="Mantex - Someda" style="max-width:140px; height:auto; display:block; margin:0 auto;">
+            <h1>Mantex - Someda</h1>
+            <p>Sistema de Gestión de Maquinaria</p>
+        </div>
+        
+        <div class="network-info" id="networkInfo">
+            <i class="fas fa-network-wired"></i> Conectando...
+        </div>
+        
+        <div id="errorMessage" class="error-message"></div>
+        
+        <form id="loginForm">
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" id="email" required >
+            </div>
+            <div class="form-group">
+                <label>Contraseña</label>
+                <input type="password" id="password" required >
+            </div>
+            <button type="submit">Iniciar Sesión</button>
+        </form>
+        
+        <div class="info">
+            <p><small>Acceso local: http://10.147.17.4:8081</small></p>
+            <p><small>Acceso remoto: http://10.147.17.4:8081</small></p>
+        </div>
+    </div>
+    
+    <script>
+        // Detectar automáticamente la IP del servidor
+        
+        const API_URL = "/api";
+        document.getElementById('networkInfo').innerHTML = `<i class="fas fa-network-wired"></i> Conectando a: ${API_URL}`;
+        console.log('API URL:', API_URL);
+        
+        document.getElementById('loginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const errorDiv = document.getElementById('errorMessage');
+            
+            errorDiv.style.display = 'none';
+            
+            try {
+                const response = await fetch(`${API_URL}/auth/login`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, password })
+                });
+                
+                const data = await response.json();
+                localStorage.setItem("token", data.token);
+                localStorage.setItem("perfil", data.perfil);
+                
+                if (!response.ok) {
+                    throw new Error(data.error || 'Error al iniciar sesión');
+                }
+                
+                
+                window.location.href = '/mantex/dashboard.html';
+                
+            } catch (error) {
+                errorDiv.textContent = error.message;
+                errorDiv.style.display = 'block';
+                console.error('Login error:', error);
+            }
+        });
+    </script>
+</body>
+</html>

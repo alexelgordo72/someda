@@ -1,0 +1,444 @@
+╔═══════════════════════════════════════════════════════════════════════════════╗
+║                                                                               ║
+║                    SISTEMA DE BACKUPS ARECONSA                               ║
+║                    INSTRUCCIONES COMPLETAS                                   ║
+║                                                                               ║
+╚═══════════════════════════════════════════════════════════════════════════════╝
+
+================================================================================
+                            1. INFORMACIÓN GENERAL
+================================================================================
+
+Sistema:        Areconsa - Gestión de Maquinaria Pesada
+Servidor:       Fedora Linux
+IP ZeroTier:    10.147.20.1
+Fecha Config:   2026-04-21
+Usuario:        root
+Directorio Base:/home/almofa/areconsa-system/
+
+================================================================================
+                        2. ESTRUCTURA DE DIRECTORIOS
+================================================================================
+
+/home/almofa/areconsa-system/
+├── backend/                    # Código del backend (Node.js)
+├── frontend/                   # Código del frontend (HTML/CSS/JS)
+├── uploads/                    # Archivos subidos (fotos, documentos)
+├── backup_diario.sh           # Script backup diario
+├── backup_semanal.sh          # Script backup semanal
+├── verificar_backups.sh       # Script verificación
+└── limpiar_backups.sh         # Script limpieza manual
+
+/home/almofa/areconsa-backups/
+├── diario/                     # Backups diarios de base de datos
+├── semanal/                    # Backups semanales completos
+├── logs/                       # Logs de actividad
+├── README.md                   # Documentación formato Markdown
+├── README.txt                  # Documentación formato texto
+└── INSTRUCCIONES_COMPLETAS.txt # Este archivo
+
+================================================================================
+                          3. CREDENCIALES DEL SISTEMA
+================================================================================
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ BASE DE DATOS POSTGRESQL                                                     │
+├─────────────────────────────────────────────────────────────────────────────┤
+│ Host:           localhost                                                    │
+│ Puerto:         5432                                                         │
+│ Base de datos:  areconsadb                                                   │
+│ Usuario:        areconsa_user                                                │
+│ Contraseña:     Gonda0216*                                                   │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ APLICACIÓN WEB                                                               │
+├─────────────────────────────────────────────────────────────────────────────┤
+│ URL Frontend:   http://10.147.20.1:8081                                      │
+│ URL Backend:    http://10.147.20.1:6001                                      │
+│ Email Admin:    admin@areconsa.com                                           │
+│ Contraseña:     admin123                                                     │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ USUARIOS DE PRUEBA                                                           │
+├─────────────────────────────────────────────────────────────────────────────┤
+│ SUPERUSUARIO:   admin@areconsa.com / admin123                                │
+│ ADMINISTRADOR:  admin2@areconsa.com / admin123                               │
+│ OPERARIO:       operario@areconsa.com / admin123                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+================================================================================
+                        4. PROGRAMACIÓN DE BACKUPS
+================================================================================
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ TAREA                    HORARIO                    RETENCIÓN               │
+├─────────────────────────────────────────────────────────────────────────────┤
+│ Backup Diario (BD)       Todos los días 2:00 AM     30 días                 │
+│ Backup Semanal (Completo) Domingos 3:00 AM          60 días                 │
+│ Verificación             Todos los días 8:00 AM     -                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+================================================================================
+                        5. CONTENIDO DE LOS BACKUPS
+================================================================================
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ BACKUP DIARIO (.sql.gz)                                                     │
+├─────────────────────────────────────────────────────────────────────────────┤
+│ areconsadb_YYYYMMDD_HHMMSS.sql.gz                                           │
+│                                                                             │
+│ Contiene: Base de datos completa:                                           │
+│   - Tablas de equipos, mantenimientos, usuarios                             │
+│   - Inventario, combustible, documentos                                     │
+│   - Clientes, proveedores, órdenes de trabajo                               │
+│   - Cotizaciones, empleados, centros de costo                               │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ BACKUP SEMANAL (.tar.gz)                                                    │
+├─────────────────────────────────────────────────────────────────────────────┤
+│ backup_semanal_YYYYMMDD.tar.gz                                              │
+│                                                                             │
+│ Contenido del archivo:                                                      │
+│   ├── areconsadb_YYYYMMDD.sql.gz     # Base de datos                        │
+│   ├── backend_YYYYMMDD.tar.gz        # Código del backend                   │
+│   ├── frontend_YYYYMMDD.tar.gz       # Código del frontend                  │
+│   ├── pm2_dump_YYYYMMDD.pm2          # Configuración PM2                    │
+│   ├── README.md                      # Documentación                        │
+│   └── README.txt                     # Documentación                        │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+================================================================================
+                        6. SCRIPTS DISPONIBLES
+================================================================================
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ SCRIPT                    UBICACIÓN                        FUNCIÓN          │
+├─────────────────────────────────────────────────────────────────────────────┤
+│ backup_diario.sh          /home/almofa/areconsa-system/    Backup BD diario  │
+│ backup_semanal.sh         /home/almofa/areconsa-system/    Backup completo   │
+│ verificar_backups.sh      /home/almofa/areconsa-system/    Verificar estado  │
+│ limpiar_backups.sh        /home/almofa/areconsa-system/    Limpieza manual   │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+================================================================================
+                        7. COMANDOS ÚTILES
+================================================================================
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ COMANDOS DE CONSULTA                                                        │
+├─────────────────────────────────────────────────────────────────────────────┤
+│ # Ver estado de todos los servicios                                         │
+│ pm2 status                                                                  │
+│ sudo systemctl status areconsa-frontend                                     │
+│                                                                             │
+│ # Ver estado de backups                                                     │
+│ /home/almofa/areconsa-system/verificar_backups.sh                           │
+│                                                                             │
+│ # Ver logs en tiempo real                                                   │
+│ tail -f /home/almofa/areconsa-backups/logs/backup_diario.log                │
+│ tail -f /home/almofa/areconsa-backups/logs/backup_semanal.log               │
+│                                                                             │
+│ # Ver espacio ocupado por backups                                           │
+│ du -sh /home/almofa/areconsa-backups/                                       │
+│                                                                             │
+│ # Listar backups disponibles                                                │
+│ ls -la /home/almofa/areconsa-backups/diario/                                │
+│ ls -la /home/almofa/areconsa-backups/semanal/                               │
+│                                                                             │
+│ # Ver contenido de un backup semanal                                        │
+│ tar -tzf /home/almofa/areconsa-backups/semanal/backup_semanal_*.tar.gz      │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ COMANDOS DE MANTENIMIENTO                                                   │
+├─────────────────────────────────────────────────────────────────────────────┤
+│ # Ejecutar backup manual (diario)                                           │
+│ /home/almofa/areconsa-system/backup_diario.sh                               │
+│                                                                             │
+│ # Ejecutar backup manual (semanal)                                          │
+│ /home/almofa/areconsa-system/backup_semanal.sh                              │
+│                                                                             │
+│ # Limpiar backups antiguos manualmente                                      │
+│ /home/almofa/areconsa-system/limpiar_backups.sh                             │
+│                                                                             │
+│ # Reiniciar servicios                                                       │
+│ pm2 restart areconsa-backend                                                │
+│ sudo systemctl restart areconsa-frontend                                    │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+================================================================================
+                        8. PROCEDIMIENTOS DE RESTAURACIÓN
+================================================================================
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ 8.1 RESTAURAR BASE DE DATOS (DESDE BACKUP DIARIO)                          │
+├─────────────────────────────────────────────────────────────────────────────┤
+│                                                                             │
+│ PASO 1: Identificar el backup a restaurar                                  │
+│ ls -la /home/almofa/areconsa-backups/diario/                               │
+│                                                                             │
+│ PASO 2: Descomprimir el backup                                              │
+│ cd /home/almofa/areconsa-backups/diario/                                   │
+│ gunzip areconsadb_YYYYMMDD_HHMMSS.sql.gz                                   │
+│                                                                             │
+│ PASO 3: Restaurar en PostgreSQL                                             │
+│ PGPASSWORD='Gonda0216*' psql -U areconsa_user -h localhost areconsadb \    │
+│   < areconsadb_YYYYMMDD_HHMMSS.sql                                         │
+│                                                                             │
+│ PASO 4: Verificar la restauración                                           │
+│ PGPASSWORD='Gonda0216*' psql -U areconsa_user -h localhost areconsadb \    │
+│   -c "SELECT COUNT(*) FROM equipos;"                                       │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ 8.2 RESTAURAR COMPLETO (DESDE BACKUP SEMANAL)                              │
+├─────────────────────────────────────────────────────────────────────────────┤
+│                                                                             │
+│ PASO 1: Identificar el backup semanal                                       │
+│ ls -la /home/almofa/areconsa-backups/semanal/                              │
+│                                                                             │
+│ PASO 2: Crear directorio temporal y descomprimir                           │
+│ cd /tmp                                                                     │
+│ mkdir restaurar_areconsa                                                   │
+│ cd restaurar_areconsa                                                       │
+│ tar -xzf /home/almofa/areconsa-backups/semanal/backup_semanal_*.tar.gz     │
+│                                                                             │
+│ PASO 3: Restaurar base de datos                                             │
+│ gunzip areconsadb_*.sql.gz                                                  │
+│ PGPASSWORD='Gonda0216*' psql -U areconsa_user -h localhost areconsadb \    │
+│   < areconsadb_*.sql                                                        │
+│                                                                             │
+│ PASO 4: Restaurar backend                                                   │
+│ tar -xzf backend_*.tar.gz -C /home/almofa/areconsa-system/                 │
+│                                                                             │
+│ PASO 5: Restaurar frontend                                                  │
+│ tar -xzf frontend_*.tar.gz -C /home/almofa/areconsa-system/                │
+│                                                                             │
+│ PASO 6: Restaurar configuración PM2                                        │
+│ pm2 kill                                                                    │
+│ pm2 resurrect /tmp/restaurar_areconsa/pm2_dump_*.pm2                       │
+│ pm2 save                                                                    │
+│                                                                             │
+│ PASO 7: Reiniciar servicios                                                 │
+│ pm2 restart areconsa-backend                                                │
+│ sudo systemctl restart areconsa-frontend                                   │
+│                                                                             │
+│ PASO 8: Limpiar archivos temporales                                         │
+│ cd /tmp                                                                     │
+│ rm -rf restaurar_areconsa                                                   │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+================================================================================
+                        9. SOLUCIÓN DE PROBLEMAS
+================================================================================
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ PROBLEMA: Error "Failed to fetch" en el frontend                           │
+├─────────────────────────────────────────────────────────────────────────────┤
+│ SOLUCIÓN:                                                                   │
+│ 1. Verificar backend: pm2 status                                           │
+│ 2. Reiniciar backend: pm2 restart areconsa-backend                         │
+│ 3. Verificar logs: pm2 logs areconsa-backend --lines 20                    │
+│ 4. Reiniciar frontend: sudo systemctl restart areconsa-frontend            │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ PROBLEMA: Backend en estado "errored"                                      │
+├─────────────────────────────────────────────────────────────────────────────┤
+│ SOLUCIÓN:                                                                   │
+│ 1. Ver logs de error: pm2 logs areconsa-backend --err --lines 30          │
+│ 2. Eliminar proceso: pm2 delete areconsa-backend                           │
+│ 3. Reiniciar: cd /home/almofa/areconsa-system/backend                      │
+│ 4. Iniciar: pm2 start server.js --name areconsa-backend                    │
+│ 5. Guardar: pm2 save                                                        │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ PROBLEMA: Error de conexión a PostgreSQL                                   │
+├─────────────────────────────────────────────────────────────────────────────┤
+│ SOLUCIÓN:                                                                   │
+│ 1. Verificar PostgreSQL: sudo systemctl status postgresql                  │
+│ 2. Reiniciar PostgreSQL: sudo systemctl restart postgresql                 │
+│ 3. Verificar conexión:                                                      │
+│    PGPASSWORD='Gonda0216*' psql -U areconsa_user -h localhost areconsadb   │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ PROBLEMA: Backup no se ejecuta                                             │
+├─────────────────────────────────────────────────────────────────────────────┤
+│ SOLUCIÓN:                                                                   │
+│ 1. Verificar cron: crontab -l                                              │
+│ 2. Ejecutar manualmente:                                                    │
+│    /home/almofa/areconsa-system/backup_diario.sh                           │
+│ 3. Verificar logs: tail -f /home/almofa/areconsa-backups/logs/*.log        │
+│ 4. Verificar permisos: chmod +x /home/almofa/areconsa-system/*.sh          │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+================================================================================
+                        10. VERIFICACIÓN DE BACKUPS
+================================================================================
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ SCRIPT DE VERIFICACIÓN AUTOMÁTICA                                           │
+├─────────────────────────────────────────────────────────────────────────────┤
+│                                                                             │
+│ Para ejecutar la verificación manualmente:                                  │
+│ /home/almofa/areconsa-system/verificar_backups.sh                          │
+│                                                                             │
+│ Salida esperada:                                                            │
+│ =========================================                                   │
+│    ESTADO DE BACKUPS ARECONSA                                               │
+│ =========================================                                   │
+│                                                                             │
+│ 📁 BACKUPS DIARIOS:                                                         │
+│    ✅ Último backup: areconsadb_20260421_195035.sql.gz                      │
+│    📅 Fecha: 2026-04-21 19:50:35                                           │
+│    📦 Tamaño: 12K                                                           │
+│                                                                             │
+│ 📁 BACKUPS SEMANALES:                                                       │
+│    ✅ Último backup: backup_semanal_20260421.tar.gz                         │
+│    📅 Fecha: 2026-04-21 19:52:23                                           │
+│    📦 Tamaño: 14M                                                           │
+│                                                                             │
+│ 💾 ESPACIO TOTAL: 15M                                                       │
+│ =========================================                                   │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+================================================================================
+                        11. POLÍTICA DE RETENCIÓN
+================================================================================
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ TIPO DE BACKUP          RETENCIÓN      LIMPIEZA AUTOMÁTICA                 │
+├─────────────────────────────────────────────────────────────────────────────┤
+│ Backups Diarios         30 días        find ... -mtime +30 -delete         │
+│ Backups Semanales       60 días        find ... -mtime +60 -delete         │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ COMANDOS DE LIMPIEZA MANUAL                                                 │
+├─────────────────────────────────────────────────────────────────────────────┤
+│ # Limpiar backups diarios anteriores a 30 días                             │
+│ find /home/almofa/areconsa-backups/diario/ -name "*.sql.gz" -mtime +30 -delete│
+│                                                                             │
+│ # Limpiar backups semanales anteriores a 60 días                           │
+│ find /home/almofa/areconsa-backups/semanal/ -name "*.tar.gz" -mtime +60 -delete│
+│                                                                             │
+│ # Ejecutar script de limpieza                                               │
+│ /home/almofa/areconsa-system/limpiar_backups.sh                            │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+================================================================================
+                        12. LOGS Y MONITOREO
+================================================================================
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ UBICACIÓN DE LOGS                                                           │
+├─────────────────────────────────────────────────────────────────────────────┤
+│ Backup Diario:     /home/almofa/areconsa-backups/logs/backup_diario.log    │
+│ Backup Semanal:    /home/almofa/areconsa-backups/logs/backup_semanal.log   │
+│ Verificación:      /home/almofa/areconsa-backups/logs/verificacion.log     │
+│ Backend PM2:       /root/.pm2/logs/areconsa-backend-out.log                │
+│ Backend Error:     /root/.pm2/logs/areconsa-backend-error.log              │
+│ Frontend:          sudo journalctl -u areconsa-frontend                    │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ COMANDOS PARA MONITOREO                                                     │
+├─────────────────────────────────────────────────────────────────────────────┤
+│ # Ver últimos logs de backup                                               │
+│ tail -20 /home/almofa/areconsa-backups/logs/backup_diario.log              │
+│                                                                             │
+│ # Ver logs de backend en tiempo real                                       │
+│ pm2 logs areconsa-backend                                                   │
+│                                                                             │
+│ # Ver logs de frontend                                                      │
+│ sudo journalctl -u areconsa-frontend -f                                    │
+│                                                                             │
+│ # Ver estado de todos los servicios                                        │
+│ pm2 status && sudo systemctl status areconsa-frontend --no-pager           │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+================================================================================
+                        13. RESPALDO EXTERNO (RECOMENDADO)
+================================================================================
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ PARA COPIAR BACKUPS A OTRO SERVIDOR                                         │
+├─────────────────────────────────────────────────────────────────────────────┤
+│ # Usando SCP (desde otra máquina)                                          │
+│ scp -r root@10.147.20.1:/home/almofa/areconsa-backups/ /ruta/local/        │
+│                                                                             │
+│ # Usando RSYNC                                                              │
+│ rsync -avz --progress root@10.147.20.1:/home/almofa/areconsa-backups/ \    │
+│   /ruta/local/backups/                                                      │
+│                                                                             │
+│ # Comprimir todo antes de transferir                                        │
+│ cd /home/almofa/areconsa-backups                                           │
+│ tar -czf areconsa_backups_completo_$(date +%Y%m%d).tar.gz .                │
+│ scp areconsa_backups_completo_*.tar.gz usuario@otroservidor:/backups/      │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+================================================================================
+                        14. INFORMACIÓN DE CONTACTO
+================================================================================
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ RECURSO                    UBICACIÓN                                        │
+├─────────────────────────────────────────────────────────────────────────────┤
+│ Scripts de backup          /home/almofa/areconsa-system/                   │
+│ Archivos de backup         /home/almofa/areconsa-backups/                  │
+│ Logs                       /home/almofa/areconsa-backups/logs/             │
+│ Código fuente              /home/almofa/areconsa-system/backend/           │
+│                            /home/almofa/areconsa-system/frontend/          │
+│ Base de datos              PostgreSQL en localhost:5432                    │
+│ Aplicación web             http://10.147.20.1:8081                         │
+│ API                        http://10.147.20.1:6001                         │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+================================================================================
+                        15. NOTAS IMPORTANTES
+================================================================================
+
+1. ⚠️ Los backups se ejecutan AUTOMÁTICAMENTE según la programación establecida
+
+2. ⚠️ Los backups antiguos se ELIMINAN AUTOMÁTICAMENTE según política de retención
+
+3. ⚠️ VERIFICAR periódicamente los logs para asegurar funcionamiento correcto
+
+4. ⚠️ RECOMENDACIÓN: Copiar backups a otra ubicación externa periódicamente
+
+5. ⚠️ NO MODIFICAR los scripts a menos que sepa lo que está haciendo
+
+6. ⚠️ MANTENER las credenciales en un lugar seguro
+
+7. ⚠️ PROBAR la restauración periódicamente para asegurar que los backups son válidos
+
+8. ⚠️ MONITOREAR el espacio en disco de los backups
+
+================================================================================
+                        16. VERSIÓN Y ACTUALIZACIONES
+================================================================================
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ Versión:        1.0                                                         │
+│ Fecha:          2026-04-21                                                  │
+│ Última revisión:2026-04-21                                                  │
+│ Autor:          Administrador del sistema                                   │
+│ Sistema:        Areconsa - Gestión de Maquinaria Pesada                     │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+================================================================================
+                        
+                    FIN DEL DOCUMENTO DE INSTRUCCIONES
+                    
+            Para soporte adicional, revisar los logs en:
+            /home/almofa/areconsa-backups/logs/
+            
+================================================================================

@@ -1,0 +1,175 @@
+/* === TEMA CORPORATIVO SOMEDA INTEGRATED S.A.S. (MANTEX) === */
+:root {
+    --someda-pure-black: #000000;
+    --someda-dark: #141414;
+    --someda-yellow: #FFD600;
+    --someda-yellow-hover: #E5B800;
+    --someda-text-light: #FFFFFF;
+    --someda-text-muted: #CCCCCC;
+}
+
+/* Fondo general de la página (elimina el azul oscuro anterior) */
+body {
+    background: var(--someda-dark) !important;
+    background-image: none !important;
+}
+
+/* Tarjeta del login en negro puro para empatar 100% con el logo */
+.login-container, .login-box, .login-card {
+    background-color: var(--someda-pure-black) !important;
+    border: 1px solid #262626 !important;
+    border-top: 4px solid var(--someda-yellow) !important;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7) !important;
+}
+
+/* Fundir el fondo del logo con la tarjeta sin bordes visibles */
+.logo img {
+    background-color: transparent !important;
+    mix-blend-mode: lighten;
+}
+
+/* Títulos, subtítulos y etiquetas legibles sobre negro */
+.logo h1 {
+    color: var(--someda-yellow) !important;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.logo p, .login-container p, .login-box p {
+    color: var(--someda-text-muted) !important;
+}
+
+label, .form-group label {
+    color: var(--someda-text-light) !important;
+    font-weight: 600 !important;
+}
+
+/* Encabezados y menús del Dashboard */
+header, .header, .navbar, .topbar, .sidebar, nav {
+    background-color: var(--someda-pure-black) !important;
+    color: var(--someda-text-light) !important;
+    border-bottom: 3px solid var(--someda-yellow) !important;
+}
+
+/* Botones primarios y de acción */
+button[type="submit"], .btn-primary, .btn-add, .btn-save {
+    background-color: var(--someda-yellow) !important;
+    color: var(--someda-pure-black) !important;
+    font-weight: 700 !important;
+    border: none !important;
+}
+
+button[type="submit"]:hover, .btn-primary:hover, .btn-add:hover, .btn-save:hover {
+    background-color: var(--someda-yellow-hover) !important;
+}
+
+/* Pestañas / Menú activo */
+.nav-item.active, .menu-item.active, .tab.active, .sidebar a.active {
+    background-color: var(--someda-yellow) !important;
+    color: var(--someda-pure-black) !important;
+    font-weight: 700 !important;
+}
+
+/* Encabezados de tablas y tarjetas */
+table thead th, .table thead th {
+    background-color: var(--someda-dark) !important;
+    color: var(--someda-yellow) !important;
+}
+
+.card-header, .modal-header {
+    background-color: var(--someda-pure-black) !important;
+    color: var(--someda-yellow) !important;
+}
+
+footer, .footer {
+    background-color: var(--someda-pure-black) !important;
+    color: var(--someda-text-muted) !important;
+    border-top: 2px solid var(--someda-yellow) !important;
+}
+
+/* Ajuste de altura del header para no tapar Dashboard, Equipos ni botones superiores */
+header, .header, .top-bar, .navbar {
+    height: 70px !important;
+    min-height: 70px !important;
+    max-height: 70px !important;
+    padding-top: 5px !important;
+    padding-bottom: 5px !important;
+    display: flex !important;
+    align-items: center !important;
+}
+
+header img, .header img, .top-bar img, .navbar img, .logo img {
+    max-height: 52px !important;
+    width: auto !important;
+    object-fit: contain !important;
+}
+
+.sidebar, aside, nav.sidebar {
+    top: 70px !important;
+    padding-top: 10px !important;
+    height: calc(100vh - 70px) !important;
+    overflow-y: auto !important;
+}
+
+.main-content, main, .content {
+    margin-top: 70px !important;
+    padding-top: 20px !important;
+}
+
+/* Corrección global de contraste en ventanas modales (títulos y etiquetas) */
+.modal-content, .modal-body, .modal-box {
+    background-color: #ffffff !important;
+    color: #111111 !important;
+}
+
+.modal-content label,
+.modal-content .form-group label,
+.modal-content p,
+.modal-content span:not(.badge) {
+    color: #111111 !important;
+    font-weight: 600 !important;
+    opacity: 1 !important;
+}
+
+.modal-content h2,
+.modal-content h3,
+.modal-header,
+.modal-header h2,
+.modal-header h3 {
+    color: #FFD700 !important;
+    background-color: #000000 !important;
+    padding: 10px 15px !important;
+    border-radius: 6px !important;
+}
+
+.modal-content input,
+.modal-content select,
+.modal-content textarea {
+    color: #111111 !important;
+    background-color: #ffffff !important;
+    border: 1px solid #cccccc !important;
+}
+
+/* Asegurar visibilidad y posición del botón de cierre en todos los modales */
+.modal-content {
+    position: relative !important;
+}
+.modal-header {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+}
+.close-modal, .modal .close {
+    color: #FFD700 !important;
+    background: transparent !important;
+    border: none !important;
+    font-size: 26px !important;
+    font-weight: 700 !important;
+    line-height: 1 !important;
+    cursor: pointer !important;
+    padding: 0 6px !important;
+    opacity: 1 !important;
+}
+.close-modal:hover, .modal .close:hover {
+    color: #ffffff !important;
+}

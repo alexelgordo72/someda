@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Areconsa - Dashboard</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <div class="sidebar">
+            <div class="sidebar-header"><h3>Areconsa</h3></div>
+            <ul class="sidebar-menu">
+                <li><a href="/pages/dashboard.html">Dashboard</a></li>
+                <li><a href="/pages/documentos.html">Gestor Documental</a></li>
+                <li><a href="#" onclick="logout()">Salir</a></li>
+            </ul>
+        </div>
+        <div class="main-content">
+            <div class="header">
+                <h1>Dashboard</h1>
+                <button class="btn-danger" onclick="logout()">Cerrar Sesión</button>
+            </div>
+            <div id="page-content">
+                <div class="card">
+                    <h2>Bienvenido a Areconsa</h2>
+                    <p>Sistema de Gestión de Maquinaria Pesada</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="/js/api.js"></script>
+    <script>
+        function logout() {
+            localStorage.clear();
+            window.location.href = '/login.html';
+        }
+        
+        // Cargar estadísticas
+        async function cargarDashboard() {
+            const equipos = await apiRequest('/equipos');
+            const statsHtml = `
+                <div class="stats-grid">
+                    <div class="stat-card"><h3>Equipos</h3><div class="number">${equipos?.length || 0}</div></div>
+                </div>
+            `;
+            document.getElementById('page-content').innerHTML = statsHtml + '<div class="card"><h2>Bienvenido</h2><p>Seleccione una opción del menú</p></div>';
+        }
+        cargarDashboard();
+    </script>
+</body>
+</html>

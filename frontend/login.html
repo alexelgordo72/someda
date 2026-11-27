@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head><title>Areconsa - Login</title>
+<style>
+    body { font-family: Arial; background: #003366; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+    .login-container { background: white; padding: 2rem; border-radius: 10px; width: 350px; }
+    input { width: 100%; padding: 10px; margin: 10px 0; border: 1px solid #ddd; border-radius: 5px; }
+    button { width: 100%; padding: 10px; background: #003366; color: white; border: none; border-radius: 5px; cursor: pointer; }
+</style>
+</head>
+<body>
+    <div class="login-container">
+        <h2>Areconsa - Login</h2>
+        <form id="loginForm">
+            <input type="email" id="email" placeholder="Email" value="admin@areconsa.com" required>
+            <input type="password" id="password" placeholder="Contraseña" value="admin123" required>
+            <button type="submit">Iniciar Sesión</button>
+        </form>
+    </div>
+    <script>
+        const API_URL = "http://192.168.191.1:6001/api";
+        document.getElementById('loginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const res = await fetch(`${API_URL}/auth/login`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email, password })
+            });
+            const data = await res.json();
+            if(data.token) {
+                localStorage.setItem('token', data.token);
+                window.location.href = '/pages/dashboard.html';
+            } else {
+                alert('Error: ' + (data.error || 'Credenciales inválidas'));
+            }
+        });
+    </script>
+</body>
+</html>

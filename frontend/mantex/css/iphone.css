@@ -1,0 +1,124 @@
+/* ==================== ESTILOS PARA IPHONE ==================== */
+@media only screen and (max-width: 480px) {
+    /* Contenedor principal */
+    .main-content {
+        margin-left: 0 !important;
+        padding: 8px !important;
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+
+    /* Header */
+    .header {
+        padding: 8px 10px !important;
+        flex-wrap: wrap !important;
+        gap: 4px !important;
+    }
+    .header h1 {
+        font-size: 0.9rem !important;
+    }
+    .logout-btn {
+        font-size: 0.6rem !important;
+        padding: 4px 8px !important;
+    }
+
+    /* Stats cards - 2 columnas */
+    .stats-grid {
+        display: grid !important;
+        grid-template-columns: 1fr 1fr !important;
+        gap: 6px !important;
+    }
+    .stat-card {
+        padding: 8px !important;
+        min-height: 60px !important;
+    }
+    .stat-card i {
+        font-size: 1rem !important;
+    }
+    .stat-card .number {
+        font-size: 1rem !important;
+    }
+    .stat-card h3 {
+        font-size: 0.55rem !important;
+    }
+
+    /* Tablas */
+    .table-container {
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch !important;
+        padding: 4px !important;
+    }
+    table {
+        font-size: 0.55rem !important;
+        min-width: 400px !important;
+    }
+    th, td {
+        padding: 4px 6px !important;
+        white-space: nowrap !important;
+    }
+
+    /* Botones */
+    .btn, .btn-danger, .btn-warning, .btn-info {
+        font-size: 0.5rem !important;
+        padding: 3px 5px !important;
+    }
+
+    /* Sidebar - menú hamburguesa */
+    .sidebar {
+        position: fixed !important;
+        left: -260px !important;
+        top: 0 !important;
+        width: 260px !important;
+        max-width: 75% !important;
+        height: 100vh !important;
+        z-index: 999 !important;
+        transition: left 0.3s ease !important;
+        padding-top: 60px !important;
+    }
+    .sidebar.open {
+        left: 0 !important;
+    }
+
+    /* Overlay */
+    #sidebarOverlay {
+        position: fixed !important;
+        top: 0 !important;
+        left: 0 !important;
+        width: 100% !important;
+        height: 100% !important;
+        background: rgba(0,0,0,0.5) !important;
+        z-index: 998 !important;
+        display: none !important;
+    }
+    #sidebarOverlay.active {
+        display: block !important;
+    }
+
+    /* Botón menú hamburguesa */
+    #menuToggle {
+        display: block !important;
+        font-size: 22px !important;
+        background: none !important;
+        border: none !important;
+        color: white !important;
+        cursor: pointer !important;
+        padding: 4px 10px !important;
+        order: 1 !important;
+    }
+
+    /* Footer */
+    .footer {
+        font-size: 0.5rem !important;
+        padding: 4px !important;
+    }
+}
+
+/* Ocultar menú hamburguesa en pantallas grandes */
+@media (min-width: 769px) {
+    #menuToggle {
+        display: none !important;
+    }
+    #sidebarOverlay {
+        display: none !important;
+    }
+}

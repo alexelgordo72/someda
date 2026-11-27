@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Redirigiendo...</title>
+</head>
+<body>
+    <p>Cargando, espere un momento...</p>
+    <script>
+        // Esperar 1 segundo para asegurar que localStorage está listo
+        const token = localStorage.getItem('token');
+        console.log("Token en redirect:", token);
+        
+        setTimeout(() => {
+            window.location.href = '/dashboard.html';
+        }, 1000);
+    </script>
+</body>
+</html>
