@@ -365,6 +365,12 @@ app.get('/api/health', (req, res) => {
 require('./mantenimientos-checklist')(app, pool, authMiddleware);
 require('./crud-routes')(app, pool, authMiddleware);
 
+try {
+    app.use('/api/simulaciones', require('./routes/simulaciones')(pool));
+} catch (err) {
+    console.error('[simulaciones] No se pudo montar /api/simulaciones:', err.message);
+}
+
 app.listen(PORT, '0.0.0.0', () => {
     console.log(`Servidor corriendo en puerto ${PORT}`);
 });

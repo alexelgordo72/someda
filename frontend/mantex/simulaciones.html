@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mantex — Simulador de Escenarios (Someda)</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #0369a1;
+      --primary-dark: #0c4a6e;
+      --accent: #059669;
+      --border: #cbd5e1;
+      --warn: #b45309;
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); }
+    header {
+      background: #0f172a; color: #fff; padding: 16px 24px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+    }
+    header h1 { margin: 0; font-size: 1.25rem; }
+    header p { margin: 4px 0 0; font-size: 0.85rem; color: #cbd5e1; }
+    header a {
+      color: #fff; text-decoration: none; background: var(--primary);
+      padding: 8px 14px; border-radius: 6px; font-size: 0.85rem;
+    }
+    main { max-width: 1200px; margin: 20px auto; padding: 0 16px 40px; }
+    .panel {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 10px; padding: 18px; margin-bottom: 20px;
+    }
+    .grid-form {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px;
+    }
+    label { display: block; font-size: 0.8rem; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
+    input, select {
+      width: 100%; padding: 8px 10px; border: 1px solid var(--border);
+      border-radius: 6px; font-size: 0.9rem;
+    }
+    .actions { margin-top: 14px; display: flex; gap: 10px; flex-wrap: wrap; }
+    button {
+      border: none; border-radius: 6px; padding: 10px 16px;
+      font-weight: 600; cursor: pointer; font-size: 0.9rem;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-secondary { background: #e2e8f0; color: var(--text); }
+    .scenarios {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px;
+    }
+    .scenario-card {
+      background: var(--card); border: 2px solid var(--border);
+      border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 10px;
+    }
+    .scenario-card.recomendado { border-color: var(--accent); box-shadow: 0 4px 14px rgba(5, 150, 105, 0.12); }
+    .badge {
+      display: inline-block; font-size: 0.72rem; font-weight: 700;
+      padding: 3px 8px; border-radius: 999px; background: #e2e8f0; color: #334155;
+    }
+    .badge.ok { background: #d1fae5; color: #065f46; }
+    .kpis {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; text-align: center;
+      background: #f8fafc; padding: 10px; border-radius: 8px; border: 1px solid #e2e8f0;
+    }
+    .kpi strong { display: block; font-size: 1rem; color: var(--primary-dark); }
+    .kpi span { font-size: 0.72rem; color: var(--muted); }
+    .detail { font-size: 0.85rem; line-height: 1.4; color: #1e293b; }
+    .detail ul { margin: 4px 0 0 18px; padding: 0; }
+    .propuesta {
+      background: #f0f9ff; border-left: 3px solid var(--primary);
+      padding: 8px 10px; font-size: 0.82rem; border-radius: 4px;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e2e8f0; }
+    th { background: #f8fafc; color: var(--muted); }
+    .status { font-size: 0.85rem; margin-left: 8px; color: var(--accent); font-weight: 600; }
+    .error { color: #b91c1c; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Simulador de Escenarios e IA — Mantex (Someda)</h1>
+      <p>Generación de 3 escenarios comparativos para proyectos puntuales y proyecciones futuras</p>
+    </div>
+    <a href="/mantex/dashboard.html">Volver al Dashboard</a>
+  </header>
+
+  <main>
+    <section class="panel">
+      <h2 style="margin-top:0; font-size:1.05rem;">Parámetros del proyecto o simulación futura</h2>
+      <form id="simForm">
+        <div class="grid-form">
+          <div>
+            <label for="titulo">Título del proyecto</label>
+            <input id="titulo" type="text" value="Pintura de pared a 20 metros de altura" required />
+          </div>
+          <div>
+            <label for="tipo_simulacion">Tipo de simulación</label>
+            <select id="tipo_simulacion">
+              <option value="proyecto_puntual">Proyecto puntual</option>
+              <option value="proyeccion_futura">Proyección futura (What-If)</option>
+            </select>
+          </div>
+          <div>
+            <label for="cliente_nombre">Cliente</label>
+            <input id="cliente_nombre" type="text" value="Someda" />
+          </div>
+          <div>
+            <label for="altura_metros">Altura (metros)</label>
+            <input id="altura_metros" type="number" step="0.5" min="0" value="20" />
+          </div>
+          <div>
+            <label for="area_m2">Área estimada (m²)</label>
+            <input id="area_m2" type="number" min="1" value="300" />
+          </div>
+          <div>
+            <label for="frentes_activos">Frentes activos simultáneos</label>
+            <input id="frentes_activos" type="number" min="1" value="1" />
+          </div>
+          <div>
+            <label for="dias_objetivo">Días objetivo</label>
+            <input id="dias_objetivo" type="number" min="1" value="5" />
+          </div>
+          <div>
+            <label for="equipos_disponibles">Equipos disponibles</label>
+            <input id="equipos_disponibles" type="number" min="0" value="2" />
+          </div>
+          <div>
+            <label for="herramientas_disponibles">Sets de herramientas disp.</label>
+            <input id="herramientas_disponibles" type="number" min="0" value="3" />
+          </div>
+          <div>
+            <label for="personal_disponible">Personal disponible</label>
+            <input id="personal_disponible" type="number" min="1" value="3" />
+          </div>
+        </div>
+        <div class="actions">
+          <button type="submit" class="btn-primary">Calcular 3 escenarios y guardar</button>
+          <button type="button" class="btn-secondary" id="btnEjemploFuturo">Cargar ejemplo: 3 frentes futuros</button>
+          <span id="msgStatus" class="status"></span>
+        </div>
+      </form>
+    </section>
+
+    <section id="resultadosWrap" style="display:none; margin-bottom:20px;">
+      <h2 style="font-size:1.05rem; margin:0 0 10px;">Comparativa de escenarios</h2>
+      <div id="escenariosGrid" class="scenarios"></div>
+    </section>
+
+    <section class="panel">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+        <h2 style="margin:0; font-size:1.05rem;">Historial reciente</h2>
+        <button type="button" class="btn-secondary" id="btnRefrescar">Actualizar</button>
+      </div>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Título</th>
+              <th>Tipo</th>
+              <th>Cliente</th>
+              <th>Altura</th>
+              <th>Área</th>
+              <th>Frentes</th>
+              <th>Recomendado</th>
+              <th>Fecha</th>
+            </tr>
+          </thead>
+          <tbody id="historialBody">
+            <tr><td colspan="9">Cargando...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const API_BASE = '/api/simulaciones';
+    const formatoCOP = (n) => new Intl.NumberFormat('es-CO', { style: 'currency', currency: 'COP', maximumFractionDigits: 0 }).format(Number(n || 0));
+
+    function setStatus(texto, esError = false) {
+      const el = document.getElementById('msgStatus');
+      el.textContent = texto;
+      el.className = esError ? 'status error' : 'status';
+    }
+
+    function renderEscenarios(simulacion) {
+      const wrap = document.getElementById('resultadosWrap');
+      const grid = document.getElementById('escenariosGrid');
+      wrap.style.display = 'block';
+      grid.innerHTML = '';
+
+      (simulacion.escenarios || []).forEach((esc) => {
+        const card = document.createElement('div');
+        card.className = 'scenario-card' + (esc.recomendado ? ' recomendado' : '');
+        const riesgosHtml = (esc.riesgos || []).map(r => `<li>${r}</li>`).join('');
+        card.innerHTML = `
+          <div>
+            <span class="badge ${esc.recomendado ? 'ok' : ''}">${esc.recomendado ? 'RECOMENDADO' : esc.codigo.toUpperCase()}</span>
+            <h3 style="margin:8px 0 4px; font-size:1rem;">${esc.nombre}</h3>
+          </div>
+          <div class="kpis">
+            <div class="kpi"><strong>${esc.dias_estimados} d</strong><span>Plazo est.</span></div>
+            <div class="kpi"><strong>${esc.horas_hombre_estimadas} h-h</strong><span>Esfuerzo</span></div>
+            <div class="kpi"><strong>${formatoCOP(esc.costo_estimado)}</strong><span>Costo est.</span></div>
+          </div>
+          <div class="detail">
+            <strong>Equipos:</strong> ${esc.uso_equipos?.resumen || '-'}
+          </div>
+          <div class="detail">
+            <strong>Herramientas:</strong> ${esc.uso_herramientas?.resumen || '-'}
+          </div>
+          <div class="detail">
+            <strong>Personal:</strong> ${esc.uso_personal?.cantidad_tecnicos || 0} técnico(s) — ${esc.uso_personal?.perfil || '-'} (${esc.uso_personal?.carga_estimada || '-'}).
+          </div>
+          <div class="detail">
+            <strong>Riesgos clave:</strong>
+            <ul>${riesgosHtml}</ul>
+          </div>
+          <div class="propuesta">
+            <strong>Resumen para cliente:</strong><br/>${esc.propuesta_cliente || ''}
+          </div>
+          <button type="button" class="btn-secondary">Copiar propuesta para cliente</button>
+        `;
+        card.querySelector('button').addEventListener('click', () => {
+          navigator.clipboard?.writeText(esc.propuesta_cliente || '');
+          setStatus(`Propuesta del escenario "${esc.codigo}" copiada.`);
+        });
+        grid.appendChild(card);
+      });
+    }
+
+    async function cargarHistorial() {
+      const tbody = document.getElementById('historialBody');
+      try {
+        const res = await fetch(`${API_BASE}/historial`);
+        const data = await res.json();
+        const rows = data.simulaciones || [];
+        if (!rows.length) {
+          tbody.innerHTML = '<tr><td colspan="9">Sin simulaciones registradas aún.</td></tr>';
+          return;
+        }
+        tbody.innerHTML = rows.map(r => `
+          <tr>
+            <td>${r.id}</td>
+            <td>${r.titulo}</td>
+            <td>${r.tipo_simulacion}</td>
+            <td>${r.cliente_nombre || '-'}</td>
+            <td>${r.altura_metros} m</td>
+            <td>${r.area_m2} m²</td>
+            <td>${r.frentes_activos}</td>
+            <td>${r.escenario_recomendado}</td>
+            <td>${r.creado_en ? new Date(r.creado_en).toLocaleString('es-CO') : '-'}</td>
+          </tr>
+        `).join('');
+      } catch (e) {
+        tbody.innerHTML = '<tr><td colspan="9">No se pudo cargar el historial.</td></tr>';
+      }
+    }
+
+    document.getElementById('simForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      setStatus('Calculando escenarios...');
+      const payload = {
+        titulo: document.getElementById('titulo').value,
+        tipo_simulacion: document.getElementById('tipo_simulacion').value,
+        cliente_nombre: document.getElementById('cliente_nombre').value,
+        altura_metros: Number(document.getElementById('altura_metros').value),
+        area_m2: Number(document.getElementById('area_m2').value),
+        frentes_activos: Number(document.getElementById('frentes_activos').value),
+        dias_objetivo: Number(document.getElementById('dias_objetivo').value),
+        equipos_disponibles: Number(document.getElementById('equipos_disponibles').value),
+        herramientas_disponibles: Number(document.getElementById('herramientas_disponibles').value),
+        personal_disponible: Number(document.getElementById('personal_disponible').value),
+        guardar: true
+      };
+      try {
+        const res = await fetch(`${API_BASE}/calcular`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (!data.ok) throw new Error(data.error || 'Error en cálculo');
+        renderEscenarios(data.simulacion);
+        setStatus('3 escenarios generados y guardados en PostgreSQL.');
+        cargarHistorial();
+      } catch (err) {
+        setStatus(err.message || 'Error al conectar con /api/simulaciones/calcular', true);
+      }
+    });
+
+    document.getElementById('btnEjemploFuturo').addEventListener('click', () => {
+      document.getElementById('titulo').value = 'Proyección trimestral: 3 frentes simultáneos de mantenimiento';
+      document.getElementById('tipo_simulacion').value = 'proyeccion_futura';
+      document.getElementById('cliente_nombre').value = 'Prospecto Industrial Someda';
+      document.getElementById('altura_metros').value = '14';
+      document.getElementById('area_m2').value = '650';
+      document.getElementById('frentes_activos').value = '3';
+      document.getElementById('dias_objetivo').value = '10';
+      document.getElementById('equipos_disponibles').value = '2';
+      document.getElementById('herramientas_disponibles').value = '3';
+      document.getElementById('personal_disponible').value = '4';
+      setStatus('Ejemplo futuro cargado. Pulsa "Calcular 3 escenarios y guardar".');
+    });
+
+    document.getElementById('btnRefrescar').addEventListener('click', cargarHistorial);
+    cargarHistorial();
+  </script>
+</body>
+</html>

@@ -198,6 +198,7 @@
             <li><a onclick="loadPage('proveedores')"><i class="fas fa-truck"></i> Proveedores</a></li>
             <li><a onclick="loadPage('reportes')"><i class="fas fa-chart-bar"></i> Reportes</a></li>
             <li><a onclick="loadPage('alertas')"><i class="fas fa-bell"></i> Alertas</a></li>
+            <li><a onclick="loadPage('simulaciones')" style="border-left: 3px solid #facc15; color: #facc15;"><i class="fas fa-project-diagram" style="color: #facc15;"></i> Simulador de Escenarios</a></li>
         </ul>
     </div>
     
@@ -496,6 +497,23 @@
         }
         
         // Navegación
+        
+        // Simulador de Escenarios e IA (Someda)
+        async function loadSimulador(container) {
+            container.innerHTML = `
+                <div style="background:#ffffff;border:1px solid #e4e4e7;border-top:4px solid #facc15;border-radius:10px;padding:14px 18px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+                    <div>
+                        <h2 style="margin:0;font-size:1.15rem;color:#09090b;">Simulador de Escenarios e IA — Someda</h2>
+                        <p style="margin:3px 0 0;font-size:0.85rem;color:#52525b;">3 escenarios comparativos (velocidad, balance recomendado y máximo aprovechamiento interno) y proyecciones futuras</p>
+                    </div>
+                    <a href="/mantex/simulaciones.html" target="_blank" style="background:#09090b;color:#facc15;text-decoration:none;padding:8px 14px;border-radius:6px;font-weight:700;font-size:0.85rem;">
+                        Abrir en ventana completa ↗
+                    </a>
+                </div>
+                <iframe src="/mantex/simulaciones.html" style="width:100%;height:calc(100vh - 190px);min-height:680px;border:1px solid #e4e4e7;border-radius:10px;background:#ffffff;"></iframe>
+            `;
+        }
+
         async function loadPage(page) {
             const content = document.getElementById('mainContent');
             content.innerHTML = '<div class="loading"><i class="fas fa-spinner fa-pulse"></i> Cargando...</div>';
@@ -520,6 +538,7 @@
                 case 'proveedores': await loadProveedores(content); break;
                 case 'reportes': await loadReportes(content); break;
                 case 'alertas': await loadAlertas(content); break;
+                case 'simulaciones': await loadSimulador(content); break;
                 default: content.innerHTML = '<div class="table-container"><h2>Módulo en construcción</h2></div>';
             }
         }
