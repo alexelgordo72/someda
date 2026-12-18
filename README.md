@@ -32,3 +32,17 @@ Sistema de gestion de mantenimiento, rutas operativas, checklists, inventario de
 | Frontend Mantex | `127.0.0.1:8081` | Interfaz web (`/mantex/login.html`, `/mantex/dashboard.html`) |
 | Respaldo diario | Google Drive (`alexelgordo@gmail.com`) | `.tar.gz` diario a las 02:00 AM (retencion local de 14 dias) |
 | Repositorio Git | `alexelgordo72/someda` | Solo codigo fuente, `README.md` y `docs/images/*.svg` |
+
+---
+
+## Simulador de Escenarios e IA (Someda)
+
+El modulo de **Simulador de Escenarios** (`/mantex/simulaciones.html`, accesible desde el menu lateral de `dashboard.html` con la paleta corporativa de **Someda**) amplia Mantex para evaluar opciones tecnicas y comerciales antes de ejecutar un proyecto o al proyectar contratos futuros.
+
+### Enfoque de modelos IA y simulacion de escenarios
+* **Ejemplo en altura (pintar una pared a 20 m):** Analiza parametros como altura, area, frentes activos, dias objetivo y disponibilidad de equipos, herramientas/stock y personal para generar **3 escenarios comparativos**:
+  1. **Escenario 1 - Maxima Velocidad:** Menor plazo estimado mediante mayor cuadrilla y apoyo/uso de equipos y herramientas.
+  2. **Escenario 2 - Balance Optimo (Recomendado):** Equilibra plazo, horas-hombre, costo estimado y carga operativa sin saturar otros frentes.
+  3. **Escenario 3 - Menor Costo / Maximo Aprovechamiento Interno:** Prioriza recursos propios disponibles y menor costo directo, con mayor duracion en dias.
+* **Proyeccion de proyectos futuros ("What-If"):** Permite simular nuevos contratos o frentes simultaneos para anticipar necesidades de personal, equipos y herramientas ante clientes actuales o futuros.
+* **Arquitectura y evolucion IA:** Expone `/api/simulaciones/calcular` y `/api/simulaciones/historial` respaldados en PostgreSQL (`simulaciones_escenarios`), combinando reglas y ponderacion operativa determinista con base para evolucionar hacia modelos predictivos con historicos reales y redaccion asistida de propuestas.
