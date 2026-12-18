@@ -10,7 +10,7 @@ Sistema de gestion de mantenimiento, rutas operativas, checklists, inventario de
 * **Proxy inverso (Nginx):** Escucha en el puerto `8085` y enruta `/` hacia `127.0.0.1:8081` y `/api/` hacia `127.0.0.1:8083`.
 * **Servicios de aplicacion (PM2):** `mantex-frontend` en el puerto `8081` y `mantex-backend` en el puerto `8083` (Node.js / Express).
 * **Base de datos:** PostgreSQL con la base `mantex` (estructura y datos).
-* **Respaldo diario (02:00 AM):** `/home/almofa/backups/backup_mantex.sh` genera el paquete `.tar.gz` con volcado SQL y codigo y lo sube a Google Drive (`alexelgordo@gmail.com`).
+* **Respaldo diario (02:00 AM):** `/home/almofa/backups/backup_mantex.sh` genera el paquete `.tar.gz` con volcado SQL y codigo y lo sube a Google Drive (`cuenta configurada en rclone`).
 * **Repositorio de codigo:** `https://github.com/alexelgordo72/someda` contiene solo codigo fuente, scripts, diagramas y documentacion (sin respaldos, `.sql`, `.tar.gz`, `.env` ni `node_modules`).
 
 ## Flujo Operativo
@@ -30,7 +30,7 @@ Sistema de gestion de mantenimiento, rutas operativas, checklists, inventario de
 | Nginx (Mantex) | `10.147.17.4:8085` | Proxy inverso aislado de Mantex (`/` a `8081` y `/api/` a `8083`) |
 | Backend Mantex | `127.0.0.1:8083` | API REST en Node.js / Express conectada a PostgreSQL (`mantex`) |
 | Frontend Mantex | `127.0.0.1:8081` | Interfaz web (`/mantex/login.html`, `/mantex/dashboard.html`) |
-| Respaldo diario | Google Drive (`alexelgordo@gmail.com`) | `.tar.gz` diario a las 02:00 AM (retencion local de 14 dias) |
+| Respaldo diario | Google Drive (`cuenta configurada en rclone`) | `.tar.gz` diario a las 02:00 AM (retencion local de 14 dias) |
 | Repositorio Git | `alexelgordo72/someda` | Solo codigo fuente, `README.md` y `docs/images/*.svg` |
 
 ---
