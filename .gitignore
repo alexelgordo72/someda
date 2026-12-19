@@ -32,3 +32,6 @@ uploads/*
 !uploads/.gitkeep
 backend/uploads/*
 !backend/uploads/.gitkeep
+*.bak_*
+backend/.env
+ml/artifacts/

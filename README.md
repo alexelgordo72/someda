@@ -46,3 +46,25 @@ El modulo de **Simulador de Escenarios** (`/mantex/simulaciones.html`, accesible
   3. **Escenario 3 - Menor Costo / Maximo Aprovechamiento Interno:** Prioriza recursos propios disponibles y menor costo directo, con mayor duracion en dias.
 * **Proyeccion de proyectos futuros ("What-If"):** Permite simular nuevos contratos o frentes simultaneos para anticipar necesidades de personal, equipos y herramientas ante clientes actuales o futuros.
 * **Arquitectura y evolucion IA:** Expone `/api/simulaciones/calcular` y `/api/simulaciones/historial` respaldados en PostgreSQL (`simulaciones_escenarios`), combinando reglas y ponderacion operativa determinista con base para evolucionar hacia modelos predictivos con historicos reales y redaccion asistida de propuestas.
+## Módulo de Simulación de Escenarios y Machine Learning
+
+Se incorporó un flujo de **Simular → Sugerir Equipos → Ejecutar → Registrar Experiencia → Mejorar** en **Mantex - Someda** sobre PostgreSQL (`mantex`), Node.js/Express (`PM2`), el frontend web y un script base en Python (`scikit-learn`).
+
+### 1. Esquema de Experiencia (`backend/migrations/002_ml_experiencias.sql`)
+- **`experiencias_proyectos`**: registra contexto (`tipo_trabajo`, `altura_metros`, `area_m2`, `frentes_activos`, `escenario_elegido`), métricas estimadas vs. reales (`dias_estimados` vs. `dias_reales`, `hh_estimadas` vs. `hh_reales`, `costo_estimado` vs. `costo_real`), desviaciones porcentuales (`desviacion_dias_pct`, `desviacion_hh_pct`), calificación de éxito (`1–5`) y lecciones aprendidas.
+- **`experiencia_equipos_detalle`**: vincula cada cierre con `equipos(id)` para guardar horas reales de uso e idoneidad (`adecuado`).
+
+### 2. Recomendación de Equipos y Ajuste Histórico (`backend/controllers/simulacionesController.js`)
+- Sugiere equipos del catálogo `equipos` (**Brazo Telescópico**, **Brazo Articulado**, **Elevador de Tijera**, **Vehículo**) según altura, frentes y tipo de ejecución, **independiente de su disponibilidad en tiempo real**.
+- Ajusta estimaciones mediante el bloque `aprendizaje` (`fuente`, `muestras_similares`, `muestras_totales`, `multiplicador_dias`, `multiplicador_hh`, `multiplicador_costo`) a partir de las experiencias registradas.
+
+### 3. Endpoints y Frontend
+- `POST /api/simulaciones/calcular` y `GET /api/simulaciones/historial`
+- `POST /api/simulaciones/experiencia` y `GET /api/simulaciones/experiencias`
+- Interfaz en `frontend/mantex/simulaciones.html` con equipos sugeridos, indicador de aprendizaje, formulario de cierre/experiencia y tabla histórica.
+
+### 4. Pipeline ML (`ml/entrenar_modelo.py`)
+- Entrena modelos **`RandomForestRegressor`** (`scikit-learn`, `pandas`, `psycopg2`) para `dias_reales` y `hh_reales` cuando hay al menos 10 proyectos cerrados con métricas reales y guarda métricas (`MAE`) en `ml/artifacts/metricas_rf.json`.
+
+### 5. Arranque Automático (`systemd`)
+Servicios habilitados para reinicios del servidor: `postgresql`, `pm2-almofa`, `nginx` y `cloudflared`.

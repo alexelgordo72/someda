@@ -79,6 +79,15 @@
     th { background: #f8fafc; color: var(--muted); }
     .status { font-size: 0.85rem; margin-left: 8px; color: var(--accent); font-weight: 600; }
     .error { color: #b91c1c; }
+  
+    .eq-sugeridos { margin-top: 10px; padding-top: 8px; border-top: 1px dashed #cbd5e1; font-size: 13px; }
+    .eq-chip { display: inline-block; background: #eff6ff; color: #1e40af; border: 1px solid #bfdbfe; border-radius: 6px; padding: 3px 8px; margin: 3px 4px 0 0; font-size: 12px; }
+    .ml-badge { display: inline-block; background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; border-radius: 999px; padding: 3px 10px; font-size: 12px; margin-bottom: 10px; }
+    .exp-box { margin-top: 24px; background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 16px; }
+    .exp-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-top: 10px; }
+    .exp-grid label { display: block; font-size: 12px; color: #334155; margin-bottom: 4px; }
+    .exp-grid input, .exp-grid select, .exp-grid textarea { width: 100%; padding: 7px 9px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 13px; box-sizing: border-box; }
+
   </style>
 </head>
 <body>
@@ -149,7 +158,93 @@
 
     <section id="resultadosWrap" style="display:none; margin-bottom:20px;">
       <h2 style="font-size:1.05rem; margin:0 0 10px;">Comparativa de escenarios</h2>
+      
+      <div id="mlStatusBar"></div>
       <div id="escenariosGrid" class="scenarios"></div>
+
+      <section class="exp-box" id="experienciaSection">
+        <h3>Registrar Experiencia / Cierre de Proyecto (Retroalimentación ML)</h3>
+        <p style="font-size:13px;color:#64748b;margin:4px 0 10px;">
+          Registra los resultados reales al finalizar un trabajo para que el simulador ajuste futuras estimaciones y recomiende mejor los equipos del catálogo.
+        </p>
+        <form id="expForm">
+          <div class="exp-grid">
+            <div>
+              <label for="expTitulo">Título del proyecto/trabajo *</label>
+              <input id="expTitulo" name="titulo" type="text" required placeholder="Ej. Adecuación cubierta nave 2" />
+            </div>
+            <div>
+              <label for="expTipoTrabajo">Tipo de trabajo</label>
+              <select id="expTipoTrabajo" name="tipo_trabajo">
+                <option value="mantenimiento_general">Mantenimiento general</option>
+                <option value="trabajo_en_altura">Trabajo en altura</option>
+                <option value="pintura_recubrimiento">Pintura / recubrimiento</option>
+                <option value="montaje_adecuacion">Montaje / adecuación</option>
+              </select>
+            </div>
+            <div>
+              <label for="expAltura">Altura (m)</label>
+              <input id="expAltura" name="altura_metros" type="number" step="0.1" min="0" value="0" />
+            </div>
+            <div>
+              <label for="expArea">Área (m²)</label>
+              <input id="expArea" name="area_m2" type="number" step="1" min="1" value="100" />
+            </div>
+            <div>
+              <label for="expDiasReales">Días reales *</label>
+              <input id="expDiasReales" name="dias_reales" type="number" step="0.5" min="0.5" required />
+            </div>
+            <div>
+              <label for="expHhReales">Horas-hombre reales *</label>
+              <input id="expHhReales" name="hh_reales" type="number" step="0.5" min="1" required />
+            </div>
+            <div>
+              <label for="expCostoReal">Costo real ($)</label>
+              <input id="expCostoReal" name="costo_real" type="number" step="100" min="0" />
+            </div>
+            <div>
+              <label for="expExito">Calificación (1 a 5)</label>
+              <select id="expExito" name="exito_score">
+                <option value="5">5 - Excelente</option>
+                <option value="4" selected>4 - Bueno</option>
+                <option value="3">3 - Regular</option>
+                <option value="2">2 - Con desvíos</option>
+                <option value="1">1 - Crítico</option>
+              </select>
+            </div>
+          </div>
+          <div style="margin-top:10px;">
+            <label for="expLecciones" style="display:block;font-size:12px;color:#334155;margin-bottom:4px;">Lecciones aprendidas / incidencias</label>
+            <textarea id="expLecciones" name="lecciones_aprendidas" rows="2" style="width:100%;padding:7px 9px;border:1px solid #cbd5e1;border-radius:6px;font-size:13px;box-sizing:border-box;" placeholder="Ej. Se requirió mayor alcance lateral o ajuste por clima..."></textarea>
+          </div>
+          <div style="margin-top:12px;display:flex;gap:10px;align-items:center;">
+            <button type="submit">Guardar experiencia</button>
+            <span id="expMsg" style="font-size:13px;color:#0f766e;"></span>
+          </div>
+        </form>
+
+        <div style="margin-top:18px;">
+          <h4 style="margin:0 0 8px;">Últimas experiencias registradas</h4>
+          <div style="overflow-x:auto;">
+            <table style="width:100%;border-collapse:collapse;font-size:13px;">
+              <thead>
+                <tr style="background:#f8fafc;text-align:left;">
+                  <th style="padding:8px;border-bottom:1px solid #e2e8f0;">Proyecto</th>
+                  <th style="padding:8px;border-bottom:1px solid #e2e8f0;">Tipo</th>
+                  <th style="padding:8px;border-bottom:1px solid #e2e8f0;">Días reales</th>
+                  <th style="padding:8px;border-bottom:1px solid #e2e8f0;">H-H reales</th>
+                  <th style="padding:8px;border-bottom:1px solid #e2e8f0;">Desv. días</th>
+                  <th style="padding:8px;border-bottom:1px solid #e2e8f0;">Éxito</th>
+                </tr>
+              </thead>
+              <tbody id="expTbody">
+                <tr><td colspan="6" style="padding:8px;">Cargando experiencias...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
     </section>
 
     <section class="panel">
@@ -312,6 +407,86 @@
 
     document.getElementById('btnRefrescar').addEventListener('click', cargarHistorial);
     cargarHistorial();
+  
+    function renderEquiposSugeridos(esc) {
+      const list = Array.isArray(esc.equipos_sugeridos) ? esc.equipos_sugeridos : [];
+      if (!list.length) return "";
+      const chips = list.map(eq => {
+        const etiqueta = [eq.tipo, eq.marca, eq.modelo, eq.placa ? "(" + eq.placa + ")" : ""].filter(Boolean).join(" ");
+        return `<span class="eq-chip" title="${(eq.motivo || "").replace(/"/g, "&quot;")}">${etiqueta} · score ${eq.score}</span>`;
+      }).join("");
+      const motivos = list.map(eq => `<li><strong>${eq.tipo}:</strong> ${eq.motivo}</li>`).join("");
+      return `<div class="eq-sugeridos"><strong>Equipos sugeridos del catálogo:</strong><br>${chips}<ul style="margin:6px 0 0 18px;padding:0;color:#475569;font-size:12px;">${motivos}</ul></div>`;
+    }
+
+    function renderAprendizaje(sim) {
+      const box = document.getElementById("mlStatusBar");
+      if (!box || !sim || !sim.aprendizaje) return;
+      const ap = sim.aprendizaje;
+      box.innerHTML = `<div class="ml-badge">Aprendizaje: <strong>${ap.fuente}</strong> · Muestras similares: ${ap.muestras_similares}/${ap.muestras_totales} · Factor días: ${ap.multiplicador_dias}x · Factor H-H: ${ap.multiplicador_hh}x</div>`;
+    }
+
+    async function cargarExperiencias() {
+      const tbody = document.getElementById("expTbody");
+      if (!tbody) return;
+      try {
+        const res = await fetch(`${API_BASE}/experiencias`);
+        const data = await res.json();
+        const rows = data.experiencias || [];
+        if (!rows.length) {
+          tbody.innerHTML = "<tr><td colspan=\"6\" style=\"padding:8px;\">Sin experiencias registradas aún.</td></tr>";
+          return;
+        }
+        tbody.innerHTML = rows.map(r => `
+          <tr>
+            <td style="padding:7px;border-bottom:1px solid #f1f5f9;">${r.titulo}</td>
+            <td style="padding:7px;border-bottom:1px solid #f1f5f9;">${r.tipo_trabajo || "-"}</td>
+            <td style="padding:7px;border-bottom:1px solid #f1f5f9;">${r.dias_reales}</td>
+            <td style="padding:7px;border-bottom:1px solid #f1f5f9;">${r.hh_reales}</td>
+            <td style="padding:7px;border-bottom:1px solid #f1f5f9;">${r.desviacion_dias_pct != null ? r.desviacion_dias_pct + "%" : "-"}</td>
+            <td style="padding:7px;border-bottom:1px solid #f1f5f9;">${r.exito_score}/5</td>
+          </tr>
+        `).join("");
+      } catch (e) {
+        tbody.innerHTML = "<tr><td colspan=\"6\" style=\"padding:8px;color:#b91c1c;\">Error al cargar experiencias.</td></tr>";
+      }
+    }
+
+    const expForm = document.getElementById("expForm");
+    if (expForm) {
+      expForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const msg = document.getElementById("expMsg");
+        if (msg) msg.textContent = "Guardando...";
+        const payload = {
+          titulo: document.getElementById("expTitulo").value.trim(),
+          tipo_trabajo: document.getElementById("expTipoTrabajo").value,
+          altura_metros: Number(document.getElementById("expAltura").value || 0),
+          area_m2: Number(document.getElementById("expArea").value || 100),
+          dias_reales: Number(document.getElementById("expDiasReales").value),
+          hh_reales: Number(document.getElementById("expHhReales").value),
+          costo_real: document.getElementById("expCostoReal").value ? Number(document.getElementById("expCostoReal").value) : null,
+          exito_score: Number(document.getElementById("expExito").value || 4),
+          lecciones_aprendidas: document.getElementById("expLecciones").value.trim() || null
+        };
+        try {
+          const res = await fetch(`${API_BASE}/experiencia`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          });
+          const data = await res.json();
+          if (!res.ok || !data.ok) throw new Error(data.error || "Error al guardar");
+          if (msg) msg.textContent = "Experiencia registrada. Las próximas simulaciones tomarán este historial.";
+          expForm.reset();
+          cargarExperiencias();
+        } catch (err) {
+          if (msg) msg.textContent = err.message;
+        }
+      });
+    }
+    cargarExperiencias();
+
   </script>
 </body>
 </html>
